@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
 import TechStack from "@/components/TechStack";
 import TapedPhoto from "@/components/TapedPhoto";
 import catPhoto from "../../../public/mons.webp";
@@ -16,7 +15,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="relative overflow-x-clip">
-      <SiteHeader />
       <main>
         <div className="mx-auto grid min-h-svh w-full max-w-350 items-center gap-16 px-5 pt-36 pb-36 sm:px-10 lg:grid-cols-[5fr_7fr] lg:gap-12">
           {/* Left: text */}
@@ -38,19 +36,22 @@ export default function AboutPage() {
                 nights later, I’d built Bookcollection.
               </p>
             </div>
-            <section aria-label="Call to action" className="mt-10 flex flex-wrap gap-2">
-            <Link
-              href="/#work"
-              className="inline-block whitespace-nowrap rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
+            <section
+              aria-label="Call to action"
+              className="mt-10 flex flex-wrap gap-2"
             >
-              Explore my work <span aria-hidden="true">↗</span>
-            </Link>
               <Link
-              href="#tech"
-              className="inline-block whitespace-nowrap rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
-            >
-              My Tech Stack <span aria-hidden="true">↗</span>
-            </Link>
+                href="/#work"
+                className="inline-block whitespace-nowrap rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
+              >
+                Explore my work <span aria-hidden="true">↗</span>
+              </Link>
+              <Link
+                href="#tech"
+                className="inline-block whitespace-nowrap rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
+              >
+                My Tech Stack <span aria-hidden="true">↗</span>
+              </Link>
             </section>
           </section>
 
@@ -72,9 +73,7 @@ export default function AboutPage() {
               polaroid
             />
             {/* Handwritten note and arrow, hidden on small screens */}
-            <div
-              className="absolute right-0 bottom-[calc(36%+8rem)] hidden font-handwriting text-3xl text-heading lg:block"
-            >
+            <div className="absolute right-0 bottom-[calc(36%+8rem)] hidden font-handwriting text-3xl text-heading lg:block">
               <p className="-rotate-6">My first love</p>
               <svg
                 aria-hidden="true"
@@ -107,9 +106,13 @@ export default function AboutPage() {
         {/* More text below the line */}
         <section className="mx-auto w-full max-w-350 px-5 py-20 sm:px-10">
           <h2 className="font-heading text-5xl font-medium text-body sm:text-5xl">
-Meet the <p className="font-heading text-heading inline">QA</p> Team          </h2>
+            Meet the <p className="font-heading text-heading inline">QA</p>{" "}
+            Team{" "}
+          </h2>
           <div className="mt-8 max-w-2xl space-y-5 text-lg font-light xl:text-xl">
-            <p className="text-heading font-body">They mostly test the keyboard and mouse interactions in our apps.</p>
+            <p className="text-heading font-body">
+              They mostly test the keyboard and mouse interactions in our apps.
+            </p>
           </div>
         </section>
 

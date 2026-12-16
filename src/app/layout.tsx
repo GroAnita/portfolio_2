@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
+import SiteHeader from "@/components/SiteHeader";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -24,7 +25,8 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   title: "GAB | Frontend developer",
-  description: "Frontend developer & curious creator. Thoughtful digital experiences, inspired by everyday life.",
+  description:
+    "Frontend developer & curious creator. Thoughtful digital experiences, inspired by everyday life.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,7 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorant.variable} ${manrope.variable} ${caveat.variable} h-full antialiased motion-safe:scroll-smooth`}
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col font-body">{children}</body>
+      <body className="min-h-full flex flex-col font-body">
+        <SiteHeader />
+        {children}
+      </body>
     </html>
   );
 }
