@@ -15,10 +15,13 @@ export async function sendMessage(
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
-
   // Sent back if something goes wrong, so the visitor's text isn't lost
   const failed: ContactState = { status: "error", name, email, message };
 
+  // Only bots fill in this field, so pretend it worked
+  if (formData.get("website")) {
+    return { status: "sent" };
+  }
   if (!name || !email.includes("@") || !message || message.length > 5000) {
     return failed;
   }

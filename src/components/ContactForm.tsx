@@ -15,6 +15,12 @@ export default function ContactForm() {
       action={formAction}
       className="space-y-6 rounded-2xl border border-border bg-surface p-6 sm:p-10"
     >
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label>
+          Leave this empty
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <label className="block">
         Your name
         <input
