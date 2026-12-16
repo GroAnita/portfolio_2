@@ -6,7 +6,8 @@ import pinkClubPreview from "../../public/PinkClub.png";
 
 type Project = {
   title: string;
-  url: string;
+  /** The project's own page on this site */
+  href: string;
   preview: StaticImageData;
   /** One string per paragraph */
   description: string[];
@@ -15,7 +16,7 @@ type Project = {
 export const projects: Project[] = [
   {
     title: "The Bookcollection app",
-    url: "https://bookcollection.app",
+    href: "/bookcollection",
     preview: bookcollectionPreview,
     description: [
       "My personal project that is now out on App Store and Google Play.",
@@ -25,7 +26,7 @@ export const projects: Project[] = [
   },
   {
     title: "LemonBids",
-    url: "https://groanita.github.io/SP_2/",
+    href: "/sp2",
     preview: lemonBidsPreview,
     description: [
       "An auction site where users can create listings, place bids and manage their profile.",
@@ -34,7 +35,7 @@ export const projects: Project[] = [
   },
   {
     title: "The Everything Store",
-    url: "https://jsf-ca-black.vercel.app",
+    href: "/jsfw",
     preview: everythingStorePreview,
     description: [
       "An online shop with product search, product pages and a shopping cart.",
@@ -43,7 +44,7 @@ export const projects: Project[] = [
   },
   {
     title: "Pink Club",
-    url: "https://groanita.github.io/CSS_FW/",
+    href: "/cssfw",
     preview: pinkClubPreview,
     description: [
       "A playful, pink-themed social media site with a focus on clean UI and accessibility.",

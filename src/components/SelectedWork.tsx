@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
@@ -20,31 +21,31 @@ export default function SelectedWork() {
       </h2>
 
       <div className="mt-10 grid gap-10">
-        {projects.map(({ title, url, preview, description }) => (
+        {projects.map(({ title, href, preview, description }) => (
           <ProjectCard
             key={title}
             title={title}
             image={
-              <a href={url} className="block">
+              <Link href={href} className="block">
                 <Image
                   src={preview}
-                  alt={`Visit ${title}`}
+                  alt={`More about ${title}`}
                   sizes="(min-width: 768px) 520px, 100vw"
                   className="h-auto w-full rounded-md border border-border"
                 />
-              </a>
+              </Link>
             }
           >
             {description.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
             <p>
-              <a
-                href={url}
+              <Link
+                href={href}
                 className="underline-offset-4 transition-colors hover:text-link hover:underline"
               >
-                {url}
-              </a>
+                More about this project
+              </Link>
             </p>
           </ProjectCard>
         ))}
