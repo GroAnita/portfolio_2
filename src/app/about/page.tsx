@@ -4,10 +4,10 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import TechStack from "@/components/TechStack";
 import TapedPhoto from "@/components/TapedPhoto";
-import catPhoto from "../../../public/mons.jpg";
+import catPhoto from "../../../public/mons.webp";
 import odinSticker from "../../../public/kitty-black-sitting.png";
 import monsSticker from "../../../public/kitty-ginger-sitting.png";
-import deskPhoto from "../../../public/workwithaview.png";
+import deskPhoto from "../../../public/workwithaview.webp";
 
 export const metadata: Metadata = {
   title: "About | GAB",

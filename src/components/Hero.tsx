@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import heroImage from "../../public/plum-desk-hero.png";
+import heroImage from "../../public/plum-desk-hero.webp";
 
 const buttonStyles =
   "rounded-lg border px-6 py-3 text-base font-medium transition-colors";
