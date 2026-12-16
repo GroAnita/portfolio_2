@@ -22,6 +22,7 @@
   /* Font families */
   --font-heading: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-manrope), Arial, sans-serif;
+  --font-handwriting: var(--font-caveat), cursive;
 
   /* Backgrounds */
   --color-background: var(--color-deep-plum);

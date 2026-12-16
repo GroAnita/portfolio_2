@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Caveat } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import TechStack from "@/components/TechStack";
 import TapedPhoto from "@/components/TapedPhoto";
 import catPhoto from "../../../public/mons.jpg";
 import odinSticker from "../../../public/kitty-black-sitting.png";
 import monsSticker from "../../../public/kitty-ginger-sitting.png";
 import deskPhoto from "../../../public/workwithaview.png";
-
-const caveat = Caveat({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "About | GAB",
@@ -40,16 +38,16 @@ export default function AboutPage() {
                 nights later, I’d built Bookcollection.
               </p>
             </div>
-            <section aria-label="Call to action" className="gap-2 flex">
+            <section aria-label="Call to action" className="mt-10 flex flex-wrap gap-2">
             <Link
               href="/#work"
-              className="mt-10 inline-block rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
+              className="inline-block whitespace-nowrap rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
             >
               Explore my work <span aria-hidden="true">↗</span>
             </Link>
               <Link
-              href="/#work"
-              className="mt-10 inline-block rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
+              href="#tech"
+              className="inline-block whitespace-nowrap rounded-lg border border-link px-6 py-3 font-medium text-link transition-colors hover:bg-link hover:text-button-text"
             >
               My Tech Stack <span aria-hidden="true">↗</span>
             </Link>
@@ -75,7 +73,7 @@ export default function AboutPage() {
             />
             {/* Handwritten note and arrow, hidden on small screens */}
             <div
-              className={`${caveat.className} absolute right-0 bottom-[calc(36%+8rem)] hidden text-3xl text-heading lg:block`}
+              className="absolute right-0 bottom-[calc(36%+8rem)] hidden font-handwriting text-3xl text-heading lg:block"
             >
               <p className="-rotate-6">My first love</p>
               <svg
@@ -114,14 +112,10 @@ Meet the <p className="font-heading text-heading inline">QA</p> Team          </
             <p className="text-heading font-body">They mostly test the keyboard and mouse interactions in our apps.</p>
           </div>
         </section>
-        <section aria-label="My Tech Stack" className="mx-auto w-full max-w-350 px-5 py-20 sm:px-10">
-          <h2 className="font-heading text-5xl font-medium text-body sm:text-5xl">
-            My Tech Stack
-          </h2>
-          <div className="mt-8 max-w-2xl space-y-5 text-lg font-light xl:text-xl">
-            <p className="text-heading font-body">I primarily work with React, Next.js, and TypeScript, but I enjoy exploring new technologies and tools to enhance my development workflow.</p>
-          </div>
-        </section>
+
+        <hr className="mx-5 border-border sm:mx-7" />
+
+        <TechStack />
       </main>
     </div>
   );
