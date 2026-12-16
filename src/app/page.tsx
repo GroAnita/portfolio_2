@@ -1,3 +1,4 @@
+import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
 import SelectedWork from "@/components/SelectedWork";
 
@@ -7,6 +8,7 @@ export default function Home() {
       <main>
         <Hero />
         <SelectedWork />
+        <Contact />
       </main>
     </div>
   );

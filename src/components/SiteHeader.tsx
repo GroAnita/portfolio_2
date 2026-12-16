@@ -16,29 +16,37 @@ function subscribeToScroll(callback: () => void) {
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const [workInView, setWorkInView] = useState(false);
+  const [currentSection, setCurrentSection] = useState("");
   const scrolled = useSyncExternalStore(
     subscribeToScroll,
     () => window.scrollY > 10,
     () => false,
   );
 
-  // Notices when the work section crosses the middle of the screen
+  // Notices which landing page section is in the middle of the screen
   useEffect(() => {
-    const work = document.getElementById("work");
-    if (pathname !== "/" || !work) return;
+    if (pathname !== "/") return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setWorkInView(entry.isIntersecting),
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          setCurrentSection((current) => {
+            if (isIntersecting) return target.id;
+            return current === target.id ? "" : current;
+          });
+        }
+      },
       { rootMargin: "-50% 0px -50% 0px" },
     );
-    observer.observe(work);
+    document
+      .querySelectorAll("#work, #contact")
+      .forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, [pathname]);
 
   function getCurrent(href: string) {
     if (pathname === href) return "page";
-    if (href === "/#work" && pathname === "/" && workInView) return "location";
+    if (pathname === "/" && href === `/#${currentSection}`) return "location";
   }
 
   return (
