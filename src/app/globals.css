@@ -1,26 +1,57 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+@theme {
+
+  --color-deep-plum: #211a2b;
+  --color-raised-plum: #33283e;
+  --color-silver-mist: #cbd3d8;
+  --color-slate-rose: #c9a9b8;
+  --color-dusty-mulberry: #a67ca4;
+  --color-smoky-plum: #857a9e;
+  --color-stormy-blue: #6a8ca9;
+
+    /* ========================================
+     Font families
+     ======================================== */
+
+  /* Defined in @theme inline below, using the next/font variables from layout.tsx */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Font families */
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), Arial, sans-serif;
+
+  /* Backgrounds */
+  --color-background: var(--color-deep-plum);
+  --color-surface: var(--color-raised-plum);
+
+  /* Typography */
+  --color-text: var(--color-silver-mist);
+  --color-heading: var(--color-slate-rose);
+  --color-link: var(--color-slate-rose);
+
+  /* Buttons */
+  --color-button-background: var(--color-dusty-mulberry);
+  --color-button-text: var(--color-deep-plum);
+  --color-button-hover: var(--color-slate-rose);
+
+  /* Borders and accessibility */
+  --color-border: var(--color-smoky-plum);
+  --color-focus: var(--color-slate-rose);
+
+  /* Decorative elements */
+  --color-decoration: var(--color-stormy-blue);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-deep-plum);
+  color: var(--color-silver-mist);
 }
+
+:focus-visible {
+  outline: 2px solid var(--color-slate-rose);
+  outline-offset: 4px;
+}
+
