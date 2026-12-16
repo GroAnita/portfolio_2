@@ -6,7 +6,7 @@ export default function TechStack() {
     <section
       id="tech"
       aria-labelledby="tech-heading"
-      className="mx-auto w-full max-w-350 px-5 py-20 sm:px-10"
+      className="mx-auto w-full max-w-350 scroll-mt-16 px-5 py-20 sm:px-10"
     >
       <p className="text-sm font-medium tracking-[0.2em] text-text uppercase">
         My tech stack
