@@ -1,7 +1,5 @@
-
 @import "tailwindcss";
 @theme {
-
   --color-deep-plum: #211a2b;
   --color-raised-plum: #33283e;
   --color-silver-mist: #cbd3d8;
@@ -10,7 +8,7 @@
   --color-smoky-plum: #857a9e;
   --color-stormy-blue: #6a8ca9;
 
-    /* ========================================
+  /* ========================================
      Font families
      ======================================== */
 
@@ -18,7 +16,6 @@
 }
 
 @theme inline {
-
   /* Font families */
   --font-heading: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-manrope), Arial, sans-serif;
@@ -55,4 +52,3 @@ body {
   outline: 2px solid var(--color-slate-rose);
   outline-offset: 4px;
 }
-

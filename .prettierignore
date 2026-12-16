@@ -1,0 +1,7 @@
+.next
+out
+build
+package-lock.json
+next-env.d.ts
+# Rewritten by next dev
+AGENTS.md
