@@ -1,40 +1,91 @@
-# portfolio_2
+# Gro Anita Bråthen: Portfolio
 
-Portfolio for semester 2
+My personal portfolio as a frontend developer, made as my semester 2 portfolio project at Noroff. It shows a selection of my work, a bit about me and the tools I use, and has a contact form that sends messages straight to my inbox.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+**Live site:** <https://portfolio-2-liart-pi.vercel.app>
 
-## Getting Started
+## Features
 
-First, run the development server:
+- **Landing page** with a hero section, selected work, tech stack and a contact section
+- **Project pages** for each project, with screenshots, a link to the live site and, where the code is public, a link to the repository
+- **About page** with taped "polaroid" photos
+- **Contact form** that sends email with a Next.js Server Action and [Resend](https://resend.com), with a hidden honeypot field to catch spam bots
+- **Fixed header** that highlights the section you're currently scrolling through
+- **Responsive design**, built mobile first
+- Two cat supervisors, Mons and Odin, sitting on top of the contact form 🐈‍⬛🐈
+
+## Projects shown
+
+| Project                | What it is                                                          | Built with                               |
+| ---------------------- | ------------------------------------------------------------------- | ---------------------------------------- |
+| The Bookcollection app | My own app for book lovers, out on App Store and Google Play        | Personal project                         |
+| LemonBids              | Auction site with listings, bidding and profiles (semester project) | Vanilla JavaScript, Tailwind CSS, Vite   |
+| The Everything Store   | Online shop with search, product pages and a cart                   | Next.js, React, TypeScript, Tailwind CSS |
+| Pink Club              | Playful social media site with a focus on clean UI                  | HTML, Tailwind CSS, vanilla JavaScript   |
+
+## Built with
+
+- [Next.js](https://nextjs.org) 16 (App Router)
+- [React](https://react.dev) 19
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [Resend](https://resend.com) for sending email
+- ESLint and Prettier
+- Hosted on [Vercel](https://vercel.com)
+
+## Running it locally
+
+You need [Node.js](https://nodejs.org) installed.
 
 ```bash
+git clone https://github.com/GroAnita/portfolio_2.git
+cd portfolio_2
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Contact form
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The contact form needs a Resend API key. Create a file called `.env.local` in the project folder:
 
-## Learn More
+```bash
+RESEND_API_KEY=your_api_key_here
+```
 
-To learn more about Next.js, take a look at the following resources:
+The rest of the site works without it. The form just won't be able to send.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command                | What it does                        |
+| ---------------------- | ----------------------------------- |
+| `npm run dev`          | Starts the development server       |
+| `npm run build`        | Builds the site for production      |
+| `npm run start`        | Runs the production build           |
+| `npm run lint`         | Checks the code with ESLint         |
+| `npm run format`       | Formats all files with Prettier     |
+| `npm run format:check` | Checks that all files are formatted |
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+├── app/            Pages and layout (App Router)
+│   ├── about/          About page
+│   ├── bookcollection/ Project pages, one folder each
+│   ├── cssfw/
+│   ├── jsfw/
+│   ├── sp2/
+│   └── actions.ts      Server Action that sends the contact form
+├── components/     Reusable pieces such as the header, footer and project cards
+└── data/           The list of projects and the tech stack
+public/             Images, screenshots and icons
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact
+
+- Email: <hello@nestundigital.no>
+- GitHub: [GroAnita](https://github.com/GroAnita)
+
+Or use the contact form on the [live site](https://portfolio-2-liart-pi.vercel.app/#contact).
