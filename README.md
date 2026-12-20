@@ -1,3 +1,4 @@
+<img width="1819" height="718" alt="Screenshot 2026-12-20 at 10 12 31" src="https://github.com/user-attachments/assets/ebe58cc8-9286-49ce-bc6a-3de3a35449e1" />
 # Gro Anita Bråthen: Portfolio
 
 My personal portfolio as a frontend developer, made as my semester 2 portfolio project at Noroff. It shows a selection of my work, a bit about me and the tools I use, and has a contact form that sends messages straight to my inbox.
